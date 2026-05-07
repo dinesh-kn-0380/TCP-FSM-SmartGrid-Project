@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP SmartGrid | Advanced Monitor</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <h1>TCP SmartGrid Monitor <span class="badge-live">LIVE</span></h1>
+                <p>Advanced AI-Handshake Anomaly Detection & Grid Health</p>
+            </div>
+            <div class="header-actions">
+                <button id="btnExport" class="btn-secondary">
+                    <i class="fas fa-download"></i> Export JSON
+                </button>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- Row 1: Metrics -->
+            <div class="col-3 card metric-card">
+                <span class="metric-label">Processed Sessions</span>
+                <span class="metric-value" id="totalCount">0</span>
+            </div>
+            <div class="col-3 card metric-card">
+                <span class="metric-label" style="color: var(--success-color)">Healthy Handshakes</span>
+                <span class="metric-value" id="normalCount">0</span>
+            </div>
+            <div class="col-3 card metric-card">
+                <span class="metric-label" style="color: var(--danger-color)">Detection Alerts</span>
+                <span class="metric-value" id="abnormalCount">0</span>
+            </div>
+            <div class="col-3 card metric-card">
+                <span class="metric-label">Grid Health Index</span>
+                <div class="health-display">
+                    <span class="metric-value" id="healthIndex">100%</span>
+                </div>
+            </div>
+
+            <!-- Row 2: Controls & Distribution -->
+            <div class="col-4 card">
+                <h3 class="card-title"><i class="fas fa-sliders-h"></i> Configuration</h3>
+                <p class="card-desc">Set session count for neural simulation.</p>
+                <div class="input-group">
+                    <input id="numSessions" type="number" value="20" min="1" max="500">
+                    <button id="btnSim" class="btn-primary">
+                        <i class="fas fa-play"></i> Run Analysis
+                    </button>
+                </div>
+                <div id="statusMsg" class="status-indicator">System initialized.</div>
+            </div>
+
+            <div class="col-4 card">
+                <h3 class="card-title"><i class="fas fa-chart-pie"></i> Traffic Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="summaryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-4 card">
+                <h3 class="card-title"><i class="fas fa-bolt"></i> Real-time Event Feed</h3>
+                <div id="eventFeed" class="event-feed">
+                    <div class="feed-placeholder">Waiting for simulation...</div>
+                </div>
+            </div>
+
+            <!-- Row 3: Session Log -->
+            <div class="col-12 card">
+                <div class="card-header-flex">
+                    <h3 class="card-title"><i class="fas fa-list-ul"></i> Neural Analysis Log</h3>
+                    <div class="table-filters">
+                        <span class="filter-chip active">All Traffic</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="sessionTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Network Flow</th>
+                                <th>Sequence</th>
+                                <th>Classification</th>
+                                <th>ML Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
